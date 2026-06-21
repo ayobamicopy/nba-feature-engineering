@@ -28,3 +28,6 @@ To boost the model's pattern recognition accuracy, two advanced composite domain
 ## 📈 Engineering Pipeline Discoveries & Takeaways
 * **Data Integrity Verification:** Confirmed stable data dimensions across all 1,340 player profiles, applying median imputation across any emerging null spaces.
 * **Engineered Feature Verification:** Exploratory visualization confirms that both **Points Per Minute** and the **Player Efficiency Score** exhibit clear statistical separation between players who last less than 5 years and those who hit the 5+ year benchmark. This confirms our engineered inputs provide clean, predictive signals for downstream classification models.
+### 🔄 Update Note: Class Balance & Feature Scaling Implementation
+* **Class Balance Verification:** Analyzed the `target_5yrs` distribution, showing a split of roughly 62% positive classes (players lasting 5+ years) to 38% negative classes. This baseline confirms a stable target profile that does not require synthetic oversampling (SMOTE).
+* **Feature Standardization:** Implemented `StandardScaler` to translate all numerical features onto a uniform scale (Mean = 0, Standard Deviation = 1). This critical step prevents features with naturally large scales (like total minutes) from disproportionately dominating distance-based metrics or regression weights during model training.
